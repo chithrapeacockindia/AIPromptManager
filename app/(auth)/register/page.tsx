@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { signUp, signIn } from "@/src/lib/auth-client";
+import { signUp, signIn, signOut } from "@/src/lib/auth-client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -42,7 +42,11 @@ export default function RegisterPage() {
       return;
     }
 
-    toast.success("Registration successful. Please login.");
+    // Better Auth creates a session on signup, so sign out first
+    // so the user lands on the login page (not bounced to dashboard)
+    await signOut();
+
+    toast.success("Account created. Please login.");
     router.push("/login");
   };
 
